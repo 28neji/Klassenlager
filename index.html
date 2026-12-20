@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <meta name="description" content="Mit kleinen Jobs sammeln wir Geld für unser Klassenlager. Hast du eine Aufgabe für uns?">
+  <title>Gemeinsam fürs Klassenlager</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17352f;
+      --muted: #526660;
+      --green: #245c4b;
+      --green-dark: #194538;
+      --lime: #d6ef8d;
+      --cream: #f6f7ef;
+      --white: #fff;
+      --line: #e4e9dc;
+      --shadow: 0 18px 50px rgba(23, 53, 47, .09);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #85a83f;
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--green-dark);
+      font-size: .96rem;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--lime);
+      font-size: 1.1rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 650;
+    }
+
+    .nav a {
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(52px, 8vw, 104px) clamp(24px, 7vw, 86px);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 91% 12%, rgba(214, 239, 141, .23), transparent 28%),
+        linear-gradient(130deg, #173f34 0%, #245c4b 63%, #2f7058 100%);
+      box-shadow: var(--shadow);
+      color: var(--white);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -80px;
+      bottom: -180px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(255, 255, 255, .035), 0 0 0 78px rgba(255, 255, 255, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--lime);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 23px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 20px;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 760;
+      letter-spacing: -.065em;
+      line-height: 1.02;
+    }
+
+    .hero-copy {
+      max-width: 610px;
+      margin-bottom: 31px;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--lime);
+      color: #193b30;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #e2f5a8;
+    }
+
+    .button-arrow {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .hero-note {
+      margin: 15px 0 0;
+      color: rgba(255, 255, 255, .72);
+      font-size: .87rem;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(32px, 7vw, 90px);
+      align-items: start;
+      padding-block: clamp(68px, 9vw, 112px) 72px;
+    }
+
+    .section-label {
+      margin-bottom: 13px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 740;
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+
+    .intro-copy {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .intro-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .jobs {
+      padding: clamp(30px, 5vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .jobs-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .jobs-heading h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+    }
+
+    .jobs-heading p {
+      max-width: 290px;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .job-card {
+      min-height: 177px;
+      padding: 22px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfcf8;
+    }
+
+    .job-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      place-items: center;
+      border-radius: 14px;
+      background: #edf5db;
+      font-size: 1.2rem;
+    }
+
+    .job-card h3 {
+      margin-bottom: 5px;
+      font-size: 1.04rem;
+      letter-spacing: -.02em;
+    }
+
+    .job-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32px;
+      align-items: center;
+      margin-block: 72px;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 26px;
+      background: #eaf1df;
+    }
+
+    .contact h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+    }
+
+    .contact p {
+      max-width: 590px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact .button {
+      background: var(--green);
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .contact .button:hover {
+      background: var(--green-dark);
+    }
+
+    .email-address {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--green-dark);
+      font-size: .91rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      padding-block: 0 30px;
+      color: #718078;
+      font-size: .85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 28px, 560px);
+      }
+
+      .topbar {
+        min-height: 68px;
+      }
+
+      .nav {
+        gap: 16px;
+        font-size: .84rem;
+      }
+
+      .hero {
+        padding: 54px 27px 58px;
+        border-radius: 23px;
+      }
+
+      .hero::after {
+        right: -230px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-block: 64px 54px;
+      }
+
+      .jobs {
+        padding: 28px 20px;
+        border-radius: 22px;
+      }
+
+      .jobs-heading {
+        display: block;
+      }
+
+      .jobs-heading p {
+        margin-top: 12px;
+      }
+
+      .job-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-block: 54px;
+        border-radius: 22px;
+      }
+
+      .contact .button {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav {
+        gap: 12px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: .86rem;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .job-card {
+        min-height: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Startseite: Gemeinsam fürs Klassenlager">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Gemeinsam fürs Klassenlager</span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#jobs">Jobideen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="welcome-title">
+        <div class="hero-content">
+          <p class="eyebrow">Ein Projekt unserer Klasse</p>
+          <h1 id="welcome-title">Willkommen zu unserem Klassenlager-Projekt!</h1>
+          <p class="hero-copy">Wir sammeln gemeinsam Geld für unser Klassenlager. Mit kleinen Jobs und deiner Unterstützung kommen wir unserem Ziel Schritt für Schritt näher.</p>
+          <a class="button" href="mailto:alexander.boehlendorf@sus.schule-landquart.ch?subject=Anfrage%20f%C3%BCr%20einen%20Job%20beim%20Klassenlager-Projekt&amp;body=Hallo%2C%0D%0A%0D%0AIch%20h%C3%A4tte%20einen%20Job%20f%C3%BCr%20eure%20Klasse%3A%0D%0A%0D%0AArt%20der%20Hilfe%3A%0D%0AOrt%3A%0D%0AWunschtermin%3A%0D%0A%0D%0AViele%20Gr%C3%BCsse">
+            Job per E-Mail anbieten <span class="button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="hero-note">Dein E-Mail-Programm öffnet sich mit einem kurzen Nachrichtenvorschlag.</p>
+        </div>
+      </section>
+
+      <section class="intro" aria-labelledby="why-title">
+        <div>
+          <p class="section-label">Zusammen geht mehr</p>
+          <h2 id="why-title">Kleine Hilfe.<br>Gemeinsames Ziel.</h2>
+        </div>
+        <div class="intro-copy">
+          <p>Für unser Klassenlager möchten wir als Klasse Geld sammeln. Dafür übernehmen Schülerinnen und Schüler gerne kleine Aufgaben und helfen dort, wo Unterstützung gebraucht wird.</p>
+          <p>Schick uns deine Jobanfrage per E-Mail. Wir leiten sie an Mitschülerinnen und Mitschüler weiter, die den Job gerne übernehmen möchten.</p>
+        </div>
+      </section>
+
+      <section class="jobs" id="jobs" aria-labelledby="jobs-title">
+        <div class="jobs-heading">
+          <div>
+            <p class="section-label">Was wir übernehmen können</p>
+            <h2 id="jobs-title">Hast du eine Aufgabe für uns?</h2>
+          </div>
+          <p>Hier sind ein paar Ideen. Du kannst uns auch gerne einen anderen kleinen Job vorschlagen.</p>
+        </div>
+        <div class="job-grid">
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">♡</span>
+            <h3>Babysitten</h3>
+            <p>Mit den Kindern spielen und auf sie aufpassen.</p>
+          </article>
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">✦</span>
+            <h3>Auto reinigen</h3>
+            <p>Beim Saubermachen des Autos mit anpacken.</p>
+          </article>
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">⌂</span>
+            <h3>Hilfe im Haushalt</h3>
+            <p>Bei kleinen Aufgaben zu Hause unterstützen.</p>
+          </article>
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">❋</span>
+            <h3>Hilfe im Garten</h3>
+            <p>Bei einfachen Arbeiten draußen helfen.</p>
+          </article>
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">＋</span>
+            <h3>Besorgungen</h3>
+            <p>Kleine Einkäufe oder Besorgungen übernehmen.</p>
+          </article>
+          <article class="job-card">
+            <span class="job-icon" aria-hidden="true">…</span>
+            <h3>Deine Idee</h3>
+            <p>Schlag uns einfach vor, wobei wir helfen können.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="kontakt" aria-labelledby="contact-title">
+        <div>
+          <p class="section-label">Wir freuen uns auf deine Anfrage</p>
+          <h2 id="contact-title">Hier schreibst du uns eine E-Mail.</h2>
+          <p>Erzähl uns kurz, welche Hilfe du brauchst. Wir melden uns und vermitteln den Job an jemanden aus der Klasse.</p>
+          <a class="email-address" href="mailto:alexander.boehlendorf@sus.schule-landquart.ch">alexander.boehlendorf@sus.schule-landquart.ch</a>
+        </div>
+        <a class="button" href="mailto:alexander.boehlendorf@sus.schule-landquart.ch?subject=Anfrage%20f%C3%BCr%20einen%20Job%20beim%20Klassenlager-Projekt&amp;body=Hallo%2C%0D%0A%0D%0AIch%20h%C3%A4tte%20einen%20Job%20f%C3%BCr%20eure%20Klasse%3A%0D%0A%0D%0AArt%20der%20Hilfe%3A%0D%0AOrt%3A%0D%0AWunschtermin%3A%0D%0A%0D%0AViele%20Gr%C3%BCsse">
+          E-Mail schreiben <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Danke, dass du unser Klassenlager-Projekt unterstützt.</p>
+    </footer>
+  </div>
+</body>
+</html>
